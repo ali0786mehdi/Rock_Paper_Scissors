@@ -71,6 +71,8 @@
         }
         
         .choice {
+            font-size: 40px;
+            border: 0;
             cursor: pointer;
             transition: all 0.3s ease;
             border-radius: 50%;
@@ -86,11 +88,6 @@
         .choice:hover {
             background-color: #7D1128;
             transform: scale(1.1);
-        }
-        
-        .choice img {
-            width: 60px;
-            height: 60px;
         }
         
         .result {
@@ -183,11 +180,6 @@
                 height: 80px;
             }
             
-            .choice img {
-                width: 45px;
-                height: 45px;
-            }
-            
             .player-choice, .computer-choice {
                 width: 80px;
                 height: 80px;
@@ -221,18 +213,12 @@
             <div class="computer-choice" id="computer-choice"></div>
         </div>
         
-        <div class="result" id="result">Choose your weapon!</div>
+        <div class="result" id="result" aria-live="polite">Choose your weapon!</div>
         
         <div class="choices">
-            <div class="choice" id="rock">
-                <img src="/api/placeholder/60/60" alt="rock" data-choice="rock">
-            </div>
-            <div class="choice" id="paper">
-                <img src="/api/placeholder/60/60" alt="paper" data-choice="paper">
-            </div>
-            <div class="choice" id="scissors">
-                <img src="/api/placeholder/60/60" alt="scissors" data-choice="scissors">
-            </div>
+            <button type="button" class="choice" id="rock" aria-label="rock">✊</button>
+            <button type="button" class="choice" id="paper" aria-label="paper">✋</button>
+            <button type="button" class="choice" id="scissors" aria-label="scissors">✌️</button>
         </div>
         
         <button class="reset-btn" id="reset-btn">Reset Score</button>
@@ -259,11 +245,6 @@
                 paper: '✋',
                 scissors: '✌️',
             };
-            
-            // Initialize choice images with emojis
-            document.querySelector('#rock img').outerHTML = `<span style="font-size: 40px;">${choiceEmojis.rock}</span>`;
-            document.querySelector('#paper img').outerHTML = `<span style="font-size: 40px;">${choiceEmojis.paper}</span>`;
-            document.querySelector('#scissors img').outerHTML = `<span style="font-size: 40px;">${choiceEmojis.scissors}</span>`;
             
             // Game functions
             function getComputerChoice() {
